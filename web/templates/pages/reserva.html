@@ -1,0 +1,47 @@
+{{template "head.html" .}}
+<body>
+  <main class="container">
+    <h1>Minha Reserva</h1>
+
+    {{if .Error}}
+      <section class="card">
+        <p class="error">{{.Error}}</p>
+        <a class="btn-secondary" href="/">Voltar ao mapa de poltronas</a>
+      </section>
+    {{else}}
+      <section class="card">
+        <h2>Reserva <span class="reservation-code">{{.Code}}</span></h2>
+        <p>Poltrona: <strong>{{.SeatNumber}}</strong></p>
+        <p>Preço congelado: <strong>R$ {{printf "%.2f" .Price}}</strong></p>
+        <p>Expira em: <span id="expires-at">{{.ExpiresAt}}</span></p>
+        <p>
+          Status:
+          <span id="status" class="status status-pending">pendente de pagamento</span>
+        </p>
+        <p id="countdown" class="countdown"></p>
+
+        <button type="button" id="btn-pay" class="btn-primary">Simular pagamento</button>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section class="card">
+        <h3>Como exercitar o fluxo (webhook)</h3>
+        <p>Simule o gateway externo com o botão acima ou via <code>curl</code>:</p>
+        <pre>curl -X POST localhost:3000/webhooks/pagamento \
+  -H 'Content-Type: application/json' \
+  -d '{"event_id":"evt_teste1","reserva_id":"{{.Code}}","payment_id":"pay_1","status":"approved"}'</pre>
+        <p>Envie o mesmo <code>event_id</code> de novo para ver a idempotência.</p>
+      </section>
+
+      <a class="btn-secondary" href="/">Voltar ao mapa de poltronas</a>
+    {{end}}
+  </main>
+
+  <script>window.__RESERVATION__ = {
+    code: {{if .Code}}"{{.Code}}"{{else}}""{{end}},
+    status: {{if .Status}}"{{.Status}}"{{else}}"notfound"{{end}},
+    expiresAt: {{if .ExpiresAt}}"{{.ExpiresAt}}"{{else}}""{{end}}
+  };</script>
+  <script src="/static/scripts/reserva.js"></script>
+</body>
+</html>

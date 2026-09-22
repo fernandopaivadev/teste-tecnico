@@ -1,0 +1,92 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f8;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+.container { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+
+h1 { margin-bottom: 1.25rem; font-size: 1.5rem; }
+h2 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.route { font-weight: 600; }
+.reservation-code { font-family: monospace; }
+
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(4, 64px);
+  gap: 10px;
+  margin: 1rem 0;
+}
+
+.seat {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.seat.available { background: #31c48d; color: #fff; }
+.seat.reserved { background: #fbbf24; color: #fff; }
+.seat.sold { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+.seat.selected { outline: 3px solid #2563eb; }
+
+.legend { display: flex; gap: 1.5rem; margin: 0.75rem 0; }
+.legend-item { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.legend-item .seat { width: 16px; height: 16px; font-size: 0; }
+
+.selection { margin: 0.5rem 0; font-weight: 600; }
+
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 0.5rem;
+}
+
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+.btn-secondary { background: #e5e7eb; color: #1a1a2e; }
+
+.message { margin-top: 0.75rem; color: #374151; }
+.error { color: #b91c1c; font-weight: 600; }
+
+.countdown { margin: 0.5rem 0; font-weight: 600; color: #b45309; }
+
+.status { font-weight: 700; }
+.status-pending { color: #b45309; }
+.status-confirmed { color: #15803d; }
+.status-expired { color: #b91c1c; }
+
+pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 4px; }

@@ -1,0 +1,38 @@
+{{template "head.html" .}}
+<body>
+  <main class="container">
+    <h1>Reserva de Poltrona</h1>
+    <section class="card">
+      <h2>Viagem {{.TravelCode}}</h2>
+      <p class="route">{{.Origin}} → {{.Destination}}</p>
+      <p>Partida: {{.DepartureAt}}</p>
+      <p>Preço por poltrona: <strong>R$ {{printf "%.2f" .Price}}</strong></p>
+    </section>
+
+    <section class="card">
+      <h2>Escolha sua poltrona</h2>
+      <div class="seat-map" id="seat-map">
+        {{range .Seats}}
+        <button type="button"
+                class="seat {{.Status}}"
+                data-seat-id="{{.ID}}"
+                data-seat-number="{{.Number}}"
+                {{if ne .Status "available"}}disabled{{end}}>
+          {{.Number}}
+        </button>
+        {{end}}
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="seat available"></span> Disponível</span>
+        <span class="legend-item"><span class="seat reserved"></span> Reservada</span>
+        <span class="legend-item"><span class="seat sold"></span> Vendida</span>
+      </div>
+      <p id="selection" class="selection"></p>
+      <button type="button" id="btn-reserve" class="btn-primary" disabled>Reservar poltrona</button>
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+  <script>window.__TRAVEL_ID__ = {{.TravelID}};</script>
+  <script src="/static/scripts/index.js"></script>
+</body>
+</html>

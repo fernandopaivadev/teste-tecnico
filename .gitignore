@@ -1,0 +1,21 @@
+# Binaries
+*.test
+*.out
+
+# Build output
+/bin/
+/build/
+seatreservation
+
+# Database
+*.db
+*.db-journal
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
